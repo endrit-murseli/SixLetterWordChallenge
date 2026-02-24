@@ -24,28 +24,28 @@ namespace SixLetterWordChallenge.Application.Services.WordsCombinator
 
             foreach (Word startingFragment in _wordFragments) 
             {
-                var relatedSixLetterWords = _targetWords.Where(e => e.Value.StartsWith(startingFragment.Value));
-                foreach(var sixLetterWord in relatedSixLetterWords)
+                var relatedTargetWords = _targetWords.Where(e => e.Value.StartsWith(startingFragment.Value));
+                foreach(var targetWord in relatedTargetWords)
                 {
-                    AddPossibleCombinations(startingFragment, sixLetterWord);
+                    AddPossibleCombinations(startingFragment, targetWord);
                 }
             }
 
             return _combinations.ToDictionary(kvp => kvp.Key, kvp => (IEnumerable<string>)kvp.Value);
         }
 
-        private void AddPossibleCombinations(Word startingFragment, Word sixLetterWord)
+        private void AddPossibleCombinations(Word startingFragment, Word targetWord)
         {
             List<List<Word>> allCombinations = new();
-            GetRelatedWords(sixLetterWord, startingFragment.Value, allCombinations);
+            GetRelatedWords(targetWord, startingFragment.Value, allCombinations);
 
             var result = allCombinations.Select(e => string.Join('+', [startingFragment.Value, ..e.Select(w => w.Value)]));
-            _combinations[sixLetterWord.Value].AddRange(result);
+            _combinations[targetWord.Value].AddRange(result);
         }
 
-        private void GetRelatedWords(Word sixLetterWord, string fragmentsValue, List<List<Word>> allCombinations, List<Word>? combinations = null)
+        private void GetRelatedWords(Word targetWord, string fragmentsValue, List<List<Word>> allCombinations, List<Word>? combinations = null)
         {
-            var sixLetterWordSubstring = sixLetterWord.Value[fragmentsValue.Length..];
+            var sixLetterWordSubstring = targetWord.Value[fragmentsValue.Length..];
             var startingFragments = GetFragmentsIncludedInSubstring(sixLetterWordSubstring, fragmentsValue.Length);
 
             combinations ??= new List<Word>();
@@ -56,16 +56,16 @@ namespace SixLetterWordChallenge.Application.Services.WordsCombinator
 
                 var newFragmentsValue = fragmentsValue + startingFragment.Value;
 
-                if (sixLetterWord.Value.Equals(newFragmentsValue))
+                if (targetWord.Value.Equals(newFragmentsValue))
                 {
                     allCombinations.Add(combinations.ToList());
                 }
-                else if (sixLetterWord.Value.StartsWith(newFragmentsValue))
+                else if (targetWord.Value.StartsWith(newFragmentsValue))
                 {
-                    sixLetterWordSubstring = sixLetterWord.Value[newFragmentsValue.Length..];
+                    sixLetterWordSubstring = targetWord.Value[newFragmentsValue.Length..];
                     var possibleCombines = GetFragmentsIncludedInSubstring(sixLetterWordSubstring, newFragmentsValue.Length);
 
-                    GetRelatedWords(sixLetterWord, newFragmentsValue, allCombinations, combinations);
+                    GetRelatedWords(targetWord, newFragmentsValue, allCombinations, combinations);
                 }
 
                 combinations.RemoveAt(combinations.Count - 1);
