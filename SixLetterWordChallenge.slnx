@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="SixLetterWordChallenge.Application/SixLetterWordChallenge.Application.csproj" />
+    <Project Path="SixLetterWordChallenge.Domain/SixLetterWordChallenge.Domain.csproj" />
+    <Project Path="SixLetterWordChallenge.Infrastructure/SixLetterWordChallenge.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="SixLetterWordChallenge.Tests/SixLetterWordChallenge.Tests.csproj" Id="6e7b9732-751c-4d9f-abc0-09cfb2ed8988" />
+  </Folder>
+  <Project Path="SixLetterWordChallenge/SixLetterWordChallenge.ConsoleApp.csproj" />
+</Solution>
